@@ -85,7 +85,7 @@ JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew testDebugUnitT
 | Усього JVM-тестів | 68 |
 | Успішно | 68 |
 | Провалено | 0 |
-| UI-тест | зібрано; запуск на пристрої — після підключення телефона |
+| UI-тест | виконано на пристрої Xiaomi 23090RA98G (Android 16): 1 тест, 0 падінь |
 | Android Lint | 0 errors, 54 warnings |
 
 Фактичні результати фіксуються у звіті `build/reports/tests/testDebugUnitTest/index.html` та в Додатку В пояснювальної записки.
