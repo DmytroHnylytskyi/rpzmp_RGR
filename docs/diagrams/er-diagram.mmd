@@ -1,0 +1,40 @@
+erDiagram
+    WIND_STATIONS ||--o{ WIND_POWER_RECORDS : містить
+    WIND_STATIONS ||--o{ WIND_SPEED_RECORDS : містить
+    WIND_STATIONS ||--o{ WIND_VOLTAGE_RECORDS : містить
+    WIND_STATIONS ||--o{ WIND_FORECASTS_CACHE : кешує
+    WIND_STATIONS {
+        int id PK
+        string name
+        string location
+        double installedCapacityMw
+        double latitude
+        double longitude
+    }
+    WIND_POWER_RECORDS {
+        int id PK
+        int stationId FK
+        double value
+    }
+    WIND_SPEED_RECORDS {
+        int id PK
+        int stationId FK
+        double value
+    }
+    WIND_VOLTAGE_RECORDS {
+        int id PK
+        int stationId FK
+        double value
+    }
+    WIND_DISPATCHERS {
+        int id PK
+        string login UK
+        string password_hash
+        string role
+    }
+    WIND_FORECASTS_CACHE {
+        int id PK
+        int stationId FK
+        string date
+        double predictedPowerMw
+    }

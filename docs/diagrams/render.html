@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>AeroGrid diagrams</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { display: flex; justify-content: center; align-items: flex-start;
+         padding: 24px; box-sizing: border-box; }
+  #c { width: 100%; }
+  .mermaid { display: flex; justify-content: center; }
+  svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div id="c"></div>
+<script>
+  const diagrams = {"architecture":"flowchart LR\n    UI[\"UI Layer<br/>Jetpack Compose<br/>14 екранів · Navigation\"]\n    VM[\"ViewModel Layer<br/>8 ViewModel<br/>StateFlow · combine · stateIn\"]\n    REPO[\"Repository Layer<br/>Room · Retrofit<br/>сенсори · кеш · агрегація\"]\n    DATA[\"Data and Platform Layer<br/>Room · Retrofit/OkHttp · DataStore<br/>SensorManager · WorkManager · Notifications\"]\n    UI ==> VM\n    VM ==> REPO\n    REPO ==> DATA\n","class-ui":"classDiagram\n    class MainActivity\n    class WindStationsMapViewModel {\n        +StateFlow uiState\n        +setQuery()\n        +selectStation()\n    }\n    class WindForecastViewModel {\n        +StateFlow uiState\n        +refresh()\n        +loadInitialData()\n    }\n    class SensorPanelViewModel {\n        +StateFlow uiState\n        +toggleType()\n        +updateThreshold()\n    }\n    class ChartsViewModel {\n        +StateFlow uiState\n        +selectRange()\n        +refresh()\n    }\n    MainActivity ..> WindStationsMapViewModel\n    MainActivity ..> WindForecastViewModel\n    MainActivity ..> SensorPanelViewModel\n    MainActivity ..> ChartsViewModel\n","class-data":"classDiagram\n    class WindStationRepository {\n        +observeStations()\n        +insertStationWithTelemetry()\n        +deleteStation()\n    }\n    class WindForecastRepository {\n        +observeForecasts()\n        +refresh()\n        +getStatistics()\n    }\n    class SensorTelemetryRepository {\n        +StateFlow readings\n        +StateFlow alerts\n        +updateThreshold()\n    }\n    class DispatcherAuthRepository {\n        +register()\n        +authenticate()\n    }\n    class WindStationDatabase {\n        +windStationDao()\n        +windDispatcherDao()\n        +windForecastCacheDao()\n    }\n    WindStationRepository --> WindStationDatabase\n","class-diagram":"classDiagram\n    class MainActivity\n    class AppContainer\n    class WindTelemetryViewModel {\n        +StateFlow power\n        +StateFlow status\n        +ensureStreamingStarted()\n    }\n    class SensorPanelViewModel {\n        +StateFlow uiState\n        +toggleType()\n        +updateThreshold()\n    }\n    class ChartsViewModel {\n        +StateFlow uiState\n        +selectRange()\n        +refresh()\n    }\n    class NotificationCenterViewModel {\n        +StateFlow uiState\n        +acknowledge()\n        +postpone()\n    }\n    class WindForecastViewModel {\n        +StateFlow uiState\n        +refresh()\n        +loadInitialData()\n    }\n    class WindStationsMapViewModel {\n        +StateFlow uiState\n        +setQuery()\n        +selectStation()\n    }\n    class DispatcherAuthViewModel {\n        +StateFlow session\n        +login()\n        +register()\n    }\n    class WindStationRepository {\n        +observeStations()\n        +insertStationWithTelemetry()\n        +deleteStation()\n    }\n    class WindForecastRepository {\n        +observeForecasts()\n        +refresh()\n        +getStatistics()\n    }\n    class SensorTelemetryRepository {\n        +StateFlow readings\n        +StateFlow alerts\n        +updateThreshold()\n    }\n    class DispatcherAuthRepository {\n        +register()\n        +authenticate()\n    }\n    class WindStationDatabase {\n        +windStationDao()\n        +windDispatcherDao()\n        +windForecastCacheDao()\n    }\n    class WindApiService {\n        +stations()\n        +forecasts()\n        +login()\n        +register()\n    }\n    class RemoteWindDataSource\n    class RoomLocalWindDataSource\n    class WindTelemetryFlowEngine\n    class EnergySeriesBuilder\n    class CpsTelemetrySimulator\n    class AlertNotifier\n\n    MainActivity ..> WindStationsMapViewModel\n    MainActivity ..> DispatcherAuthViewModel\n    WindTelemetryViewModel --> WindTelemetryFlowEngine\n    SensorPanelViewModel --> SensorTelemetryRepository\n    NotificationCenterViewModel --> SensorTelemetryRepository\n    ChartsViewModel --> EnergySeriesBuilder\n    WindForecastViewModel --> WindForecastRepository\n    WindStationsMapViewModel --> WindStationRepository\n    DispatcherAuthViewModel --> DispatcherAuthRepository\n    WindStationRepository --> WindStationDatabase\n    WindForecastRepository --> RemoteWindDataSource\n    WindForecastRepository --> RoomLocalWindDataSource\n    RemoteWindDataSource --> WindApiService\n    SensorTelemetryRepository --> CpsTelemetrySimulator\n    SensorTelemetryRepository --> AlertNotifier\n    AppContainer ..> WindStationRepository\n    AppContainer ..> WindForecastRepository\n    AppContainer ..> SensorTelemetryRepository\n    AppContainer ..> DispatcherAuthRepository\n","er-diagram":"erDiagram\n    WIND_STATIONS ||--o{ WIND_POWER_RECORDS : містить\n    WIND_STATIONS ||--o{ WIND_SPEED_RECORDS : містить\n    WIND_STATIONS ||--o{ WIND_VOLTAGE_RECORDS : містить\n    WIND_STATIONS ||--o{ WIND_FORECASTS_CACHE : кешує\n    WIND_STATIONS {\n        int id PK\n        string name\n        string location\n        double installedCapacityMw\n        double latitude\n        double longitude\n    }\n    WIND_POWER_RECORDS {\n        int id PK\n        int stationId FK\n        double value\n    }\n    WIND_SPEED_RECORDS {\n        int id PK\n        int stationId FK\n        double value\n    }\n    WIND_VOLTAGE_RECORDS {\n        int id PK\n        int stationId FK\n        double value\n    }\n    WIND_DISPATCHERS {\n        int id PK\n        string login UK\n        string password_hash\n        string role\n    }\n    WIND_FORECASTS_CACHE {\n        int id PK\n        int stationId FK\n        string date\n        double predictedPowerMw\n    }\n","er-stations":"erDiagram\n    WIND_STATIONS ||--o{ WIND_POWER_RECORDS : містить\n    WIND_STATIONS ||--o{ WIND_SPEED_RECORDS : містить\n    WIND_STATIONS ||--o{ WIND_VOLTAGE_RECORDS : містить\n    WIND_STATIONS {\n        int id PK\n        string name\n        string location\n        double installedCapacityMw\n        double latitude\n        double longitude\n    }\n    WIND_POWER_RECORDS {\n        int id PK\n        int stationId FK\n        double value\n    }\n    WIND_SPEED_RECORDS {\n        int id PK\n        int stationId FK\n        double value\n    }\n    WIND_VOLTAGE_RECORDS {\n        int id PK\n        int stationId FK\n        double value\n    }\n","er-forecast":"erDiagram\n    WIND_STATIONS ||--o{ WIND_FORECASTS_CACHE : кешує\n    WIND_STATIONS {\n        int id PK\n        string name\n        string location\n    }\n    WIND_FORECASTS_CACHE {\n        int id PK\n        int stationId FK\n        string date\n        double predictedPowerMw\n    }\n    WIND_DISPATCHERS {\n        int id PK\n        string login UK\n        string password_hash\n        string role\n    }\n","navigation":"flowchart LR\n    D[\"Моніторинг\"]\n    D --> S[\"Сенсори\"]\n    D --> C[\"Графіки\"]\n    D --> A[\"Сповіщення\"]\n    D --> P[\"Диспетчер\"]\n    D --> T[\"Потоки\"]\n    D --> F[\"Прогноз\"]\n    D --> M[\"Карта ВЕС\"]\n    D --> DB[\"База даних\"]\n    D --> FL[\"Парк турбін\"]\n    D --> K[\"Калькулятор\"]\n    DB --> SR[\"Реєстрація ВЕС\"]\n    M --> SD[\"Деталі станції\"]\n    F --> WD[\"Інженерні деталі\"]\n    A -.->|перехід зі сповіщення| A\n"};
+  const key = new URLSearchParams(location.search).get("d") || "architecture";
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: "loose",
+    theme: "base",
+    themeVariables: {
+      fontFamily: "Times New Roman, serif",
+      fontSize: "18px",
+      primaryColor: "#E8F5E9",
+      primaryBorderColor: "#2E7D32",
+      primaryTextColor: "#1B1B1B",
+      lineColor: "#37474F",
+      secondaryColor: "#E3F2FD",
+      tertiaryColor: "#FFF8E1"
+    },
+    flowchart: { htmlLabels: true, curve: "basis" }
+  });
+  document.getElementById("c").innerHTML =
+    '<pre class="mermaid">' + diagrams[key] + '</pre>';
+  mermaid.run().then(() => document.body.setAttribute("data-ready", "1"));
+</script>
+</body>
+</html>

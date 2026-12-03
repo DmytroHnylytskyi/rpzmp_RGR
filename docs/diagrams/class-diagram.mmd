@@ -1,0 +1,94 @@
+classDiagram
+    class MainActivity
+    class AppContainer
+    class WindTelemetryViewModel {
+        +StateFlow power
+        +StateFlow status
+        +ensureStreamingStarted()
+    }
+    class SensorPanelViewModel {
+        +StateFlow uiState
+        +toggleType()
+        +updateThreshold()
+    }
+    class ChartsViewModel {
+        +StateFlow uiState
+        +selectRange()
+        +refresh()
+    }
+    class NotificationCenterViewModel {
+        +StateFlow uiState
+        +acknowledge()
+        +postpone()
+    }
+    class WindForecastViewModel {
+        +StateFlow uiState
+        +refresh()
+        +loadInitialData()
+    }
+    class WindStationsMapViewModel {
+        +StateFlow uiState
+        +setQuery()
+        +selectStation()
+    }
+    class DispatcherAuthViewModel {
+        +StateFlow session
+        +login()
+        +register()
+    }
+    class WindStationRepository {
+        +observeStations()
+        +insertStationWithTelemetry()
+        +deleteStation()
+    }
+    class WindForecastRepository {
+        +observeForecasts()
+        +refresh()
+        +getStatistics()
+    }
+    class SensorTelemetryRepository {
+        +StateFlow readings
+        +StateFlow alerts
+        +updateThreshold()
+    }
+    class DispatcherAuthRepository {
+        +register()
+        +authenticate()
+    }
+    class WindStationDatabase {
+        +windStationDao()
+        +windDispatcherDao()
+        +windForecastCacheDao()
+    }
+    class WindApiService {
+        +stations()
+        +forecasts()
+        +login()
+        +register()
+    }
+    class RemoteWindDataSource
+    class RoomLocalWindDataSource
+    class WindTelemetryFlowEngine
+    class EnergySeriesBuilder
+    class CpsTelemetrySimulator
+    class AlertNotifier
+
+    MainActivity ..> WindStationsMapViewModel
+    MainActivity ..> DispatcherAuthViewModel
+    WindTelemetryViewModel --> WindTelemetryFlowEngine
+    SensorPanelViewModel --> SensorTelemetryRepository
+    NotificationCenterViewModel --> SensorTelemetryRepository
+    ChartsViewModel --> EnergySeriesBuilder
+    WindForecastViewModel --> WindForecastRepository
+    WindStationsMapViewModel --> WindStationRepository
+    DispatcherAuthViewModel --> DispatcherAuthRepository
+    WindStationRepository --> WindStationDatabase
+    WindForecastRepository --> RemoteWindDataSource
+    WindForecastRepository --> RoomLocalWindDataSource
+    RemoteWindDataSource --> WindApiService
+    SensorTelemetryRepository --> CpsTelemetrySimulator
+    SensorTelemetryRepository --> AlertNotifier
+    AppContainer ..> WindStationRepository
+    AppContainer ..> WindForecastRepository
+    AppContainer ..> SensorTelemetryRepository
+    AppContainer ..> DispatcherAuthRepository

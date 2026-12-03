@@ -1,0 +1,26 @@
+classDiagram
+    class MainActivity
+    class WindStationsMapViewModel {
+        +StateFlow uiState
+        +setQuery()
+        +selectStation()
+    }
+    class WindForecastViewModel {
+        +StateFlow uiState
+        +refresh()
+        +loadInitialData()
+    }
+    class SensorPanelViewModel {
+        +StateFlow uiState
+        +toggleType()
+        +updateThreshold()
+    }
+    class ChartsViewModel {
+        +StateFlow uiState
+        +selectRange()
+        +refresh()
+    }
+    MainActivity ..> WindStationsMapViewModel
+    MainActivity ..> WindForecastViewModel
+    MainActivity ..> SensorPanelViewModel
+    MainActivity ..> ChartsViewModel

@@ -1,0 +1,26 @@
+classDiagram
+    class WindStationRepository {
+        +observeStations()
+        +insertStationWithTelemetry()
+        +deleteStation()
+    }
+    class WindForecastRepository {
+        +observeForecasts()
+        +refresh()
+        +getStatistics()
+    }
+    class SensorTelemetryRepository {
+        +StateFlow readings
+        +StateFlow alerts
+        +updateThreshold()
+    }
+    class DispatcherAuthRepository {
+        +register()
+        +authenticate()
+    }
+    class WindStationDatabase {
+        +windStationDao()
+        +windDispatcherDao()
+        +windForecastCacheDao()
+    }
+    WindStationRepository --> WindStationDatabase

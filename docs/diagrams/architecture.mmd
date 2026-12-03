@@ -1,0 +1,8 @@
+flowchart LR
+    UI["UI Layer<br/>Jetpack Compose<br/>14 екранів · Navigation"]
+    VM["ViewModel Layer<br/>8 ViewModel<br/>StateFlow · combine · stateIn"]
+    REPO["Repository Layer<br/>Room · Retrofit<br/>сенсори · кеш · агрегація"]
+    DATA["Data and Platform Layer<br/>Room · Retrofit/OkHttp · DataStore<br/>SensorManager · WorkManager · Notifications"]
+    UI ==> VM
+    VM ==> REPO
+    REPO ==> DATA
